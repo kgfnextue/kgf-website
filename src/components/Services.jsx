@@ -1,153 +1,125 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { ArrowRight, BarChart2, Truck, Gift, ShoppingBag, Package, Car, Dumbbell, Building2, Store, Code2 } from 'lucide-react';
+import { ArrowRight, Code2 } from 'lucide-react';
+import { navigateToSection, navigateToServicePage } from '../navigation';
+import services from '../servicesData';
 
-const services = [
-  {
-    icon: <BarChart2 size={32} />,
-    title: 'DMS',
-    full: 'Distributor Management System',
-    desc: 'End-to-end distribution management covering order booking, inventory, billing, and real-time tracking for FMCG distributors.',
-    color: 'from-purple-600 to-indigo-600',
-  },
-  {
-    icon: <Truck size={32} />,
-    title: 'SFA',
-    full: 'Sales Force Automation',
-    desc: 'Empower your field sales team with digital order booking, beat planning, attendance, and GPS-based field tracking.',
-    color: 'from-cyan-500 to-blue-600',
-  },
-  {
-    icon: <Gift size={32} />,
-    title: 'Loyalty Programs',
-    full: 'Loyalty & Rewards Platform',
-    desc: 'Custom loyalty programs to retain customers, reward retailers and dealers with points, redemptions, and digital vouchers.',
-    color: 'from-pink-500 to-rose-600',
-  },
-  {
-    icon: <ShoppingBag size={32} />,
-    title: 'Retailer Delivery App',
-    full: 'Retailer Delivery Application',
-    desc: 'Mobile-first delivery tracking app for retailers with live order status, digital invoices, and payment tracking.',
-    color: 'from-amber-500 to-orange-600',
-  },
-  {
-    icon: <Package size={32} />,
-    title: 'FMCG Distribution',
-    full: 'FMCG Distribution Software',
-    desc: 'Complete FMCG distribution suite with secondary sales, return management, and van sales automation.',
-    color: 'from-green-500 to-emerald-600',
-  },
-  {
-    icon: <Car size={32} />,
-    title: 'Automobile Loyalty',
-    full: 'Automobile Loyalty Platform',
-    desc: 'Dealer loyalty management for automobile companies with reward points, vehicle service tracking, and customer engagement.',
-    color: 'from-violet-500 to-purple-700',
-  },
-  {
-    icon: <Dumbbell size={32} />,
-    title: 'Gym Management',
-    full: 'Gym Management Software',
-    desc: 'Complete gym ERP with member management, attendance, fee collection, trainer scheduling, and fitness tracking.',
-    color: 'from-red-500 to-pink-600',
-  },
-  {
-    icon: <Building2 size={32} />,
-    title: 'Society Management',
-    full: 'Society Management Web & App',
-    desc: 'Smart society platform for resident management, maintenance billing, visitor tracking, and amenity bookings.',
-    color: 'from-teal-500 to-cyan-600',
-  },
-  {
-    icon: <Store size={32} />,
-    title: 'Retailer Shop App',
-    full: 'Retailer Shop Web & Mobile App',
-    desc: 'Digital storefront for retailers with online catalogue, order management, UPI payments, and customer analytics.',
-    color: 'from-orange-500 to-amber-600',
-  },
-  {
-    icon: <Code2 size={32} />,
-    title: 'Custom SaaS Dev',
-    full: 'Custom SaaS Development',
-    desc: 'Bespoke SaaS applications built to your specifications with modern tech stack, API-first architecture, and cloud deployment.',
-    color: 'from-indigo-500 to-blue-700',
-  },
-];
+export default function Services() {
+  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.08 });
 
-export default function Services({ darkMode }) {
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
+  const scrollToContact = () => navigateToSection('#contact');
 
   return (
-    <section id="services" className={`section-padding ${darkMode ? 'bg-gray-950' : 'bg-white'}`}>
+    <section id="services" className="section-padding bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
           ref={ref}
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          className="text-center mb-16"
+          className="text-center max-w-2xl mx-auto mb-14"
         >
-          <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/30 rounded-full px-4 py-1.5 mb-6">
-            <span className="text-primary text-sm font-semibold">What We Build</span>
-          </div>
-          <h2 className={`text-4xl lg:text-5xl font-black font-heading mb-4 ${darkMode ? 'text-white' : 'text-gray-900'}`}>
-            Our <span className="gradient-text">Services</span>
+          <span className="inline-block text-xs font-semibold uppercase tracking-wider text-primary bg-indigo-50 border border-indigo-100 rounded-full px-3.5 py-1 mb-4">
+            What We Build
+          </span>
+          <h2 className="text-3xl lg:text-4xl font-extrabold font-heading text-slate-900 mb-4">
+            Enterprise <span className="gradient-text">Services &amp; Platforms</span>
           </h2>
-          <p className={`text-lg max-w-2xl mx-auto ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
-            Premium SaaS products designed specifically for the FMCG and Automobile sectors, built with modern technology and scalable architecture.
+          <p className="text-base sm:text-lg text-slate-500">
+            Purpose-built software products engineered for the FMCG, Automobile, and service sectors.
           </p>
         </motion.div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {services.map((service, i) => (
-            <motion.div
-              key={service.title}
-              initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: i * 0.07 }}
-              className={`service-card group ${darkMode ? '' : 'bg-white border-purple-100 shadow-md hover:shadow-purple-200'}`}
-            >
-              {/* Icon */}
-              <div className={`inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br ${service.color} mb-5 shadow-lg text-white group-hover:scale-110 transition-transform duration-300`}>
-                {service.icon}
-              </div>
+        {/* Balanced 3x3 Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {services.map((service, i) => {
+            const Icon = service.icon;
 
-              <h3 className={`text-lg font-bold font-heading mb-1 ${darkMode ? 'text-white' : 'text-gray-900'}`}>
-                {service.title}
-              </h3>
-              <p className={`text-xs font-medium mb-3 ${darkMode ? 'text-accent' : 'text-primary'}`}>
-                {service.full}
-              </p>
-              <p className={`text-sm leading-relaxed mb-5 ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
-                {service.desc}
-              </p>
+            return (
+              <motion.div
+                key={service.slug}
+                initial={{ opacity: 0, y: 20 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ delay: i * 0.05 }}
+                className="enterprise-card p-7 flex flex-col justify-between group"
+              >
+                <div
+                  className={`inline-flex items-center justify-center w-12 h-12 rounded-xl border ${service.accent} mb-5`}
+                >
+                  <Icon size={24} />
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold font-heading text-slate-900 mb-1">
+                    {service.title}
+                  </h3>
+                  <p className="text-xs font-semibold text-primary mb-3">
+                    {service.full}
+                  </p>
+                  <p className="text-sm text-slate-600 leading-relaxed mb-6">
+                    {service.desc}
+                  </p>
+                </div>
 
-              <button className={`inline-flex items-center gap-1.5 text-sm font-semibold transition-colors ${darkMode ? 'text-accent hover:text-white' : 'text-primary hover:text-primary-dark'} group/btn`}>
-                Read More
-                <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
-              </button>
-            </motion.div>
-          ))}
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                  <button
+                    type="button"
+                    onClick={() => navigateToServicePage(service.slug)}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-dark transition-colors self-start group/btn"
+                  >
+                    Learn More
+                    <ArrowRight
+                      size={15}
+                      className="group-hover/btn:translate-x-1 transition-transform"
+                    />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={scrollToContact}
+                    className="text-sm font-semibold text-slate-600 hover:text-primary transition-colors"
+                  >
+                    Request Demo
+                  </button>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
 
-        {/* CTA */}
+        {/* Custom SaaS Development Banner */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.8 }}
-          className="text-center mt-12"
+          transition={{ delay: 0.4 }}
+          className="mt-10 rounded-2xl bg-slate-900 text-white p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6"
         >
-          <div className={`inline-flex flex-col sm:flex-row items-center gap-4 rounded-2xl px-8 py-5 ${darkMode ? 'glass-card border border-primary/20' : 'bg-gradient-to-r from-purple-50 to-cyan-50 border border-purple-100'}`}>
-            <p className={`text-base font-semibold ${darkMode ? 'text-white' : 'text-gray-800'}`}>
-              Need a custom solution? Let's build it together!
-            </p>
+          <div className="flex items-start gap-4">
+            <div className="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-sky-400 flex-shrink-0">
+              <Code2 size={24} />
+            </div>
+            <div>
+              <h3 className="text-xl font-bold font-heading mb-1">
+                Need a tailored software solution?
+              </h3>
+              <p className="text-sm text-slate-300 max-w-2xl">
+                Our engineering team can shape a bespoke web platform, mobile app, or API
+                integration around your workflows, from architecture through deployment.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-3">
             <button
-              onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="btn-primary whitespace-nowrap"
+              type="button"
+              onClick={() => navigateToServicePage('custom-software-development')}
+              className="btn-outline-light whitespace-nowrap text-sm"
             >
-              Talk to Our Team <ArrowRight size={18} />
+              Explore Custom Development
+            </button>
+            <button
+              type="button"
+              onClick={scrollToContact}
+              className="btn-primary whitespace-nowrap flex-shrink-0 text-sm"
+            >
+              Talk to Our Team <ArrowRight size={16} />
             </button>
           </div>
         </motion.div>

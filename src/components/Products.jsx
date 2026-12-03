@@ -1,57 +1,128 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { ChevronLeft, ChevronRight, CheckCircle, ArrowRight } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  CheckCircle2,
+  ArrowRight,
+  Package,
+  Truck,
+  Award,
+  Building2,
+  Dumbbell,
+} from 'lucide-react';
+import { navigateToSection } from '../navigation';
 
 const products = [
   {
     id: 1,
+    tabLabel: 'FMCG DMS',
     title: 'FMCG DMS Platform',
     subtitle: 'Distributor Management System',
-    emoji: '📦',
-    gradient: 'from-purple-600 via-primary to-indigo-700',
-    features: ['Real-Time Inventory Tracking', 'Secondary Sales Automation', 'Digital Invoicing & GST', 'Route Planning & Beat Mapping', 'Live Stock Alerts', 'Multi-Warehouse Support'],
-    stats: [{ label: 'Orders/Day', val: '500+' }, { label: 'Uptime', val: '99.9%' }, { label: 'Users', val: '1000+' }],
+    icon: <Package size={24} />,
+    gradient: 'from-indigo-600 to-teal-700',
+    features: [
+      'Real-Time Inventory Tracking',
+      'Secondary Sales Automation',
+      'Digital Invoicing & GST',
+      'Route Planning & Beat Mapping',
+      'Live Stock Alerts',
+      'Multi-Warehouse Support',
+    ],
+    stats: [
+      { label: 'Orders/Day', val: '500+' },
+      { label: 'Uptime SLA', val: '99.9%' },
+      { label: 'Active Users', val: '1,000+' },
+    ],
   },
   {
     id: 2,
+    tabLabel: 'Delivery APK',
     title: 'Retailer Delivery APK',
-    subtitle: 'Mobile Delivery Tracking App',
-    emoji: '🚚',
-    gradient: 'from-cyan-600 via-blue-600 to-indigo-600',
-    features: ['Live GPS Tracking', 'Digital Proof of Delivery', 'In-App Payment Collection', 'Route Optimization', 'Offline Mode Support', 'Push Notifications'],
-    stats: [{ label: 'Deliveries', val: '2000+' }, { label: 'Rating', val: '4.8★' }, { label: 'Cities', val: '15+' }],
+    subtitle: 'Mobile Delivery & Dispatch Tracking',
+    icon: <Truck size={24} />,
+    gradient: 'from-sky-600 to-indigo-700',
+    features: [
+      'Live GPS Tracking',
+      'Digital Proof of Delivery',
+      'In-App Payment Collection',
+      'Route Optimization',
+      'Offline Sync Support',
+      'Automated Alerts',
+    ],
+    stats: [
+      { label: 'Deliveries', val: '2,000+' },
+      { label: 'App Rating', val: '4.8 / 5' },
+      { label: 'Cities Active', val: '15+' },
+    ],
   },
   {
     id: 3,
+    tabLabel: 'Auto Loyalty',
     title: 'Automobile Loyalty System',
-    subtitle: 'Dealer Loyalty & Rewards Platform',
-    emoji: '🚗',
-    gradient: 'from-rose-600 via-pink-600 to-purple-700',
-    features: ['Points & Rewards Engine', 'Dealer Scorecards', 'Vehicle Service Tracking', 'Mechanic Incentive Programs', 'Digital Gift Vouchers', 'Analytics Dashboard'],
-    stats: [{ label: 'Dealers', val: '200+' }, { label: 'Points Issued', val: '1M+' }, { label: 'Redemptions', val: '50K+' }],
+    subtitle: 'Dealer & Mechanic Rewards Platform',
+    icon: <Award size={24} />,
+    gradient: 'from-violet-600 to-indigo-700',
+    features: [
+      'Points & Rewards Engine',
+      'Dealer Scorecards',
+      'Vehicle Service Tracking',
+      'Mechanic Incentive Programs',
+      'Digital Gift Vouchers',
+      'Executive Analytics',
+    ],
+    stats: [
+      { label: 'Dealers', val: '200+' },
+      { label: 'Points Issued', val: '1M+' },
+      { label: 'Redemptions', val: '50K+' },
+    ],
   },
   {
     id: 4,
+    tabLabel: 'Society App',
     title: 'Society Management App',
-    subtitle: 'Smart Society Digital Platform',
-    emoji: '🏢',
-    gradient: 'from-teal-600 via-emerald-600 to-green-700',
-    features: ['Resident Portal & App', 'Maintenance Billing Automation', 'Visitor Gate Management', 'Amenity Booking System', 'Society Notice Board', 'Complaint Management'],
-    stats: [{ label: 'Societies', val: '30+' }, { label: 'Residents', val: '5000+' }, { label: 'Tickets Resolved', val: '10K+' }],
+    subtitle: 'Residential Community Platform',
+    icon: <Building2 size={24} />,
+    gradient: 'from-teal-600 to-emerald-700',
+    features: [
+      'Resident Portal & App',
+      'Maintenance Billing Automation',
+      'Visitor Gate Management',
+      'Amenity Booking System',
+      'Digital Notice Board',
+      'Helpdesk & Complaints',
+    ],
+    stats: [
+      { label: 'Societies', val: '30+' },
+      { label: 'Residents', val: '5,000+' },
+      { label: 'Tickets Resolved', val: '10K+' },
+    ],
   },
   {
     id: 5,
+    tabLabel: 'Gym ERP',
     title: 'Gym ERP Software',
-    subtitle: 'Complete Gym Management System',
-    emoji: '💪',
-    gradient: 'from-orange-600 via-red-600 to-rose-700',
-    features: ['Member Biometric Attendance', 'Fee & Subscription Management', 'Trainer Scheduling', 'Diet & Workout Plans', 'Equipment Inventory', 'Revenue Analytics'],
-    stats: [{ label: 'Members', val: '3000+' }, { label: 'Gyms Live', val: '20+' }, { label: 'Retention', val: '92%' }],
+    subtitle: 'Fitness Center Operations Suite',
+    icon: <Dumbbell size={24} />,
+    gradient: 'from-slate-700 to-slate-900',
+    features: [
+      'Biometric Member Attendance',
+      'Fee & Subscription Automation',
+      'Trainer Scheduling',
+      'Diet & Workout Plans',
+      'Equipment Inventory',
+      'Revenue Analytics',
+    ],
+    stats: [
+      { label: 'Members', val: '3,000+' },
+      { label: 'Gyms Live', val: '20+' },
+      { label: 'Renewal Rate', val: '92%' },
+    ],
   },
 ];
 
-export default function Products({ darkMode }) {
+export default function Products() {
   const [current, setCurrent] = useState(0);
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
 
@@ -60,160 +131,177 @@ export default function Products({ darkMode }) {
   const product = products[current];
 
   return (
-    <section id="products" className={`section-padding ${darkMode ? 'section-dark' : 'bg-gray-50'}`}>
+    <section id="products" className="section-padding bg-slate-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
           ref={ref}
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          className="text-center mb-16"
+          className="text-center max-w-2xl mx-auto mb-12"
         >
-          <div className="inline-flex items-center gap-2 bg-accent/10 border border-accent/30 rounded-full px-4 py-1.5 mb-6">
-            <span className="text-accent text-sm font-semibold">Our Products</span>
-          </div>
-          <h2 className={`text-4xl lg:text-5xl font-black font-heading mb-4 ${darkMode ? 'text-white' : 'text-gray-900'}`}>
+          <span className="inline-block text-xs font-semibold uppercase tracking-wider text-primary bg-indigo-50 border border-indigo-100 rounded-full px-3.5 py-1 mb-4">
+            Our Products
+          </span>
+          <h2 className="text-3xl lg:text-4xl font-extrabold font-heading text-slate-900 mb-4">
             Product <span className="gradient-text">Showcase</span>
           </h2>
-          <p className={`text-lg max-w-2xl mx-auto ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
-            Explore our flagship SaaS products engineered for performance, scale, and real business outcomes.
+          <p className="text-base sm:text-lg text-slate-500">
+            Explore our flagship SaaS applications engineered for operational clarity, speed, and measurable ROI.
           </p>
         </motion.div>
 
-        {/* Tab Pills */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          className="flex flex-wrap justify-center gap-3 mb-12"
-        >
+        {/* Product Selector Tabs */}
+        <div className="flex flex-wrap justify-center gap-2.5 mb-10">
           {products.map((p, i) => (
             <button
               key={p.id}
+              type="button"
               onClick={() => setCurrent(i)}
-              className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${
+              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${
                 i === current
-                  ? 'bg-primary text-white shadow-glow-purple'
-                  : darkMode
-                  ? 'bg-white/10 text-gray-300 hover:bg-primary/20'
-                  : 'bg-white text-gray-600 border border-gray-200 hover:border-primary hover:text-primary'
+                  ? 'bg-primary text-white shadow-cta'
+                  : 'bg-white text-slate-600 border border-slate-200 hover:border-primary/40 hover:text-slate-900'
               }`}
             >
-              {p.emoji} {p.title.split(' ')[0]} {p.title.split(' ')[1]}
+              {p.icon}
+              <span>{p.tabLabel}</span>
             </button>
           ))}
-        </motion.div>
+        </div>
 
-        {/* Product Card */}
+        {/* Product Detail Card */}
         <AnimatePresence mode="wait">
           <motion.div
             key={current}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.4 }}
-            className={`rounded-3xl overflow-hidden ${darkMode ? 'glass-card border border-primary/20' : 'bg-white shadow-2xl border border-purple-100'}`}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.3 }}
+            className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-card"
           >
-            <div className="grid lg:grid-cols-2 gap-0">
+            <div className="grid lg:grid-cols-2">
               {/* Left - Info */}
-              <div className="p-10 lg:p-14">
-                <div className="text-5xl mb-6">{product.emoji}</div>
-                <h3 className={`text-3xl font-black font-heading mb-2 ${darkMode ? 'text-white' : 'text-gray-900'}`}>
+              <div className="p-8 sm:p-10 lg:p-12">
+                <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-indigo-50 text-primary border border-indigo-100 mb-5">
+                  {product.icon}
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-extrabold font-heading text-slate-900 mb-1.5">
                   {product.title}
                 </h3>
-                <p className={`text-sm font-medium mb-8 ${darkMode ? 'text-accent' : 'text-primary'}`}>
+                <p className="text-sm font-semibold text-primary mb-7">
                   {product.subtitle}
                 </p>
 
-                {/* Features */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">
+                {/* Feature Checklist */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
                   {product.features.map((feat) => (
-                    <div key={feat} className="flex items-center gap-3">
-                      <CheckCircle size={16} className="text-accent flex-shrink-0" />
-                      <span className={`text-sm ${darkMode ? 'text-gray-300' : 'text-gray-600'}`}>{feat}</span>
+                    <div key={feat} className="flex items-center gap-2.5">
+                      <CheckCircle2 size={16} className="text-emerald-600 flex-shrink-0" />
+                      <span className="text-sm text-slate-600">{feat}</span>
                     </div>
                   ))}
                 </div>
 
-                {/* Stats */}
-                <div className="grid grid-cols-3 gap-4 mb-8">
+                {/* Product Metrics */}
+                <div className="grid grid-cols-3 gap-3.5 mb-8">
                   {product.stats.map((s) => (
-                    <div key={s.label} className={`text-center p-3 rounded-xl ${darkMode ? 'bg-white/5' : 'bg-purple-50'}`}>
-                      <div className="text-xl font-black font-heading gradient-text">{s.val}</div>
-                      <div className={`text-xs mt-1 ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>{s.label}</div>
+                    <div
+                      key={s.label}
+                      className="text-center p-3.5 rounded-xl bg-slate-50 border border-slate-100"
+                    >
+                      <div className="text-lg sm:text-xl font-extrabold font-heading gradient-text">
+                        {s.val}
+                      </div>
+                      <div className="text-xs text-slate-500 mt-0.5">{s.label}</div>
                     </div>
                   ))}
                 </div>
 
                 <button
-                  onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="btn-primary"
+                  type="button"
+                  onClick={() => navigateToSection('#contact')}
+                  className="btn-primary text-sm"
                 >
-                  Get a Demo <ArrowRight size={18} />
+                  Request Product Demo <ArrowRight size={16} />
                 </button>
               </div>
 
-              {/* Right - Visual */}
-              <div className={`relative flex items-center justify-center p-10 bg-gradient-to-br ${product.gradient}`}>
-                <div className="absolute inset-0 opacity-20">
-                  <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-white/30 rounded-full blur-3xl" />
-                  <div className="absolute bottom-1/4 right-1/4 w-24 h-24 bg-white/20 rounded-full blur-2xl" />
-                </div>
-
-                {/* Mock UI */}
+              {/* Right - UI Mockup */}
+              <div className={`relative flex items-center justify-center p-8 sm:p-10 bg-gradient-to-br ${product.gradient}`}>
                 <div className="relative w-full max-w-sm">
-                  <div className="bg-white/15 backdrop-blur-sm rounded-2xl p-6 border border-white/20 shadow-2xl">
-                    <div className="flex items-center gap-2 mb-5">
-                      <div className="w-2 h-2 rounded-full bg-red-400/80" />
-                      <div className="w-2 h-2 rounded-full bg-yellow-400/80" />
-                      <div className="w-2 h-2 rounded-full bg-green-400/80" />
-                      <div className="flex-1 h-5 bg-white/20 rounded-md ml-2" />
+                  <div className="bg-slate-950/35 backdrop-blur-md rounded-2xl p-6 border border-white/20 shadow-2xl">
+                    <div className="flex items-center justify-between mb-5">
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-2.5 h-2.5 rounded-full bg-white/40" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-white/40" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-white/40" />
+                      </div>
+                      <span className="text-[11px] font-medium text-white/90 bg-white/15 px-2.5 py-0.5 rounded-full">
+                        Production Ready
+                      </span>
                     </div>
-                    <div className="space-y-3">
-                      {[80, 60, 90, 45, 70].map((w, i) => (
-                        <div key={i} className="flex items-center gap-3">
-                          <div className="w-6 h-6 bg-white/20 rounded" />
-                          <div className="h-3 bg-white/30 rounded-full" style={{ width: `${w}%` }} />
-                          <div className="w-12 h-3 bg-white/20 rounded-full ml-auto" />
+
+                    <div className="space-y-3 mb-5">
+                      {product.features.slice(0, 4).map((feat, idx) => (
+                        <div
+                          key={feat}
+                          className="flex items-center justify-between bg-white/10 rounded-lg px-3.5 py-2.5 border border-white/10"
+                        >
+                          <span className="text-xs font-medium text-white truncate pr-2">
+                            {feat}
+                          </span>
+                          <span className="text-[11px] font-semibold text-emerald-300 flex-shrink-0">
+                            Active #{idx + 1}
+                          </span>
                         </div>
                       ))}
                     </div>
-                    <div className="mt-5 h-16 bg-white/10 rounded-xl flex items-center justify-center">
-                      <span className="text-white/60 text-xs">Analytics Chart</span>
+
+                    <div className="bg-white/10 rounded-xl p-3.5 border border-white/10">
+                      <div className="flex items-center justify-between text-[11px] text-white/80 mb-2">
+                        <span>Operational Efficiency</span>
+                        <span className="font-semibold text-white">98.4%</span>
+                      </div>
+                      <div className="w-full h-2 bg-white/15 rounded-full overflow-hidden">
+                        <div className="h-full w-[92%] bg-white rounded-full" />
+                      </div>
                     </div>
                   </div>
-
-                  <div className="absolute -top-3 -right-3 bg-white/20 backdrop-blur-sm border border-white/30 rounded-xl px-4 py-2">
-                    <span className="text-white text-xs font-semibold">Live ✓</span>
-                  </div>
                 </div>
-
-                {/* Emoji large */}
-                <div className="absolute bottom-6 right-6 text-6xl opacity-20">{product.emoji}</div>
               </div>
             </div>
           </motion.div>
         </AnimatePresence>
 
-        {/* Navigation */}
+        {/* Carousel Navigation */}
         <div className="flex justify-center items-center gap-4 mt-8">
           <button
+            type="button"
             onClick={prev}
-            className={`p-3 rounded-full transition-all ${darkMode ? 'bg-white/10 hover:bg-primary/30 text-white' : 'bg-white border border-gray-200 hover:border-primary text-gray-600 hover:text-primary shadow-sm'}`}
+            aria-label="Previous product"
+            className="p-2.5 rounded-xl bg-white border border-slate-200 hover:border-primary text-slate-600 hover:text-primary shadow-sm transition-colors"
           >
             <ChevronLeft size={20} />
           </button>
           <div className="flex gap-2">
-            {products.map((_, i) => (
+            {products.map((p, i) => (
               <button
-                key={i}
+                key={p.id}
+                type="button"
+                aria-label={`Select ${p.title}`}
                 onClick={() => setCurrent(i)}
-                className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === current ? 'bg-primary w-8' : darkMode ? 'bg-white/30' : 'bg-gray-300'}`}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  i === current ? 'bg-primary w-8' : 'bg-slate-300 w-2 hover:bg-slate-400'
+                }`}
               />
             ))}
           </div>
           <button
+            type="button"
             onClick={next}
-            className={`p-3 rounded-full transition-all ${darkMode ? 'bg-white/10 hover:bg-primary/30 text-white' : 'bg-white border border-gray-200 hover:border-primary text-gray-600 hover:text-primary shadow-sm'}`}
+            aria-label="Next product"
+            className="p-2.5 rounded-xl bg-white border border-slate-200 hover:border-primary text-slate-600 hover:text-primary shadow-sm transition-colors"
           >
             <ChevronRight size={20} />
           </button>

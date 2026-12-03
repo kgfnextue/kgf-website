@@ -1,68 +1,75 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import {
+  Code2,
+  Cpu,
+  Database,
+  Cloud,
+  Flame,
+  Layers,
+  Smartphone,
+  Server,
+  Globe,
+  Terminal,
+} from 'lucide-react';
 
 const technologies = [
-  { name: 'HTML5', emoji: '🌐', color: 'from-orange-500 to-red-500' },
-  { name: 'CSS3', emoji: '🎨', color: 'from-blue-500 to-cyan-500' },
-  { name: 'JavaScript', emoji: '⚡', color: 'from-yellow-400 to-amber-500' },
-  { name: 'React', emoji: '⚛️', color: 'from-cyan-400 to-blue-500' },
-  { name: 'Node.js', emoji: '🟢', color: 'from-green-500 to-emerald-600' },
-  { name: 'Python', emoji: '🐍', color: 'from-blue-600 to-indigo-600' },
-  { name: 'MySQL', emoji: '🗄️', color: 'from-orange-400 to-blue-600' },
-  { name: 'Firebase', emoji: '🔥', color: 'from-yellow-500 to-orange-600' },
-  { name: 'AWS', emoji: '☁️', color: 'from-orange-500 to-yellow-500' },
-  { name: 'Bootstrap', emoji: '🅱️', color: 'from-purple-600 to-violet-700' },
+  { name: 'React', category: 'Frontend', icon: <Code2 size={22} />, accent: 'bg-sky-50 text-sky-600' },
+  { name: 'Node.js', category: 'Backend', icon: <Server size={22} />, accent: 'bg-emerald-50 text-emerald-600' },
+  { name: 'Python', category: 'Services & AI', icon: <Terminal size={22} />, accent: 'bg-indigo-50 text-indigo-600' },
+  { name: 'MySQL', category: 'Database', icon: <Database size={22} />, accent: 'bg-amber-50 text-amber-600' },
+  { name: 'AWS', category: 'Cloud Infra', icon: <Cloud size={22} />, accent: 'bg-orange-50 text-orange-600' },
+  { name: 'Firebase', category: 'Realtime & Auth', icon: <Flame size={22} />, accent: 'bg-rose-50 text-rose-600' },
+  { name: 'JavaScript', category: 'Language', icon: <Cpu size={22} />, accent: 'bg-yellow-50 text-yellow-700' },
+  { name: 'HTML5 & CSS3', category: 'Web Standards', icon: <Globe size={22} />, accent: 'bg-blue-50 text-blue-600' },
+  { name: 'React Native', category: 'Mobile Apps', icon: <Smartphone size={22} />, accent: 'bg-violet-50 text-violet-600' },
+  { name: 'Tailwind CSS', category: 'Design System', icon: <Layers size={22} />, accent: 'bg-teal-50 text-teal-600' },
 ];
 
-export default function Technologies({ darkMode }) {
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.15 });
+export default function Technologies() {
+  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.12 });
 
   return (
-    <section className={`section-padding ${darkMode ? 'bg-gray-950' : 'bg-white'}`}>
+    <section className="section-padding bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           ref={ref}
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          className="text-center mb-16"
+          className="text-center max-w-2xl mx-auto mb-14"
         >
-          <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/30 rounded-full px-4 py-1.5 mb-6">
-            <span className="text-primary text-sm font-semibold">Our Stack</span>
-          </div>
-          <h2 className={`text-4xl lg:text-5xl font-black font-heading mb-4 ${darkMode ? 'text-white' : 'text-gray-900'}`}>
-            Technologies <span className="gradient-text">We Use</span>
+          <span className="inline-block text-xs font-semibold uppercase tracking-wider text-primary bg-indigo-50 border border-indigo-100 rounded-full px-3.5 py-1 mb-4">
+            Technology Stack
+          </span>
+          <h2 className="text-3xl lg:text-4xl font-extrabold font-heading text-slate-900 mb-4">
+            Modern <span className="gradient-text">Technologies We Use</span>
           </h2>
-          <p className={`text-lg max-w-xl mx-auto ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
-            Built with the most reliable, modern, and battle-tested technologies in the industry.
+          <p className="text-base sm:text-lg text-slate-500">
+            Built on proven, maintainable frameworks and cloud services for long-term stability.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 sm:gap-5">
           {technologies.map((tech, i) => (
             <motion.div
               key={tech.name}
-              initial={{ opacity: 0, scale: 0.8, y: 20 }}
-              animate={inView ? { opacity: 1, scale: 1, y: 0 } : {}}
-              transition={{ delay: i * 0.08, type: 'spring', stiffness: 100 }}
-              className="tech-badge group"
+              initial={{ opacity: 0, y: 16 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: i * 0.04 }}
+              className="enterprise-card p-5 flex flex-col items-center text-center"
             >
-              <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${tech.color} flex items-center justify-center text-2xl mb-3 shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-all duration-300`}>
-                {tech.emoji}
+              <div className={`w-12 h-12 rounded-xl ${tech.accent} flex items-center justify-center mb-3`}>
+                {tech.icon}
               </div>
-              <span className={`text-sm font-semibold text-center ${darkMode ? 'text-gray-300' : 'text-gray-700'}`}>
+              <div className="text-sm font-bold font-heading text-slate-900">
                 {tech.name}
-              </span>
+              </div>
+              <div className="text-[11px] font-medium text-slate-500 mt-0.5">
+                {tech.category}
+              </div>
             </motion.div>
           ))}
         </div>
-
-        {/* Bottom decorative line */}
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={inView ? { scaleX: 1 } : {}}
-          transition={{ delay: 0.8, duration: 0.8 }}
-          className="mt-16 h-px bg-gradient-to-r from-transparent via-primary to-transparent"
-        />
       </div>
     </section>
   );

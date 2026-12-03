@@ -7,7 +7,7 @@ export default function ScrollToTop() {
 
   useEffect(() => {
     const handler = () => setVisible(window.scrollY > 400);
-    window.addEventListener('scroll', handler);
+    window.addEventListener('scroll', handler, { passive: true });
     return () => window.removeEventListener('scroll', handler);
   }, []);
 
@@ -15,14 +15,15 @@ export default function ScrollToTop() {
     <AnimatePresence>
       {visible && (
         <motion.button
-          initial={{ opacity: 0, scale: 0.5 }}
+          type="button"
+          initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.5 }}
+          exit={{ opacity: 0, scale: 0.8 }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white shadow-glow-purple hover:scale-110 transition-transform"
+          className="fixed bottom-6 right-6 z-50 w-11 h-11 rounded-xl bg-primary hover:bg-primary-dark flex items-center justify-center text-white shadow-cta transition-colors"
           aria-label="Scroll to top"
         >
-          <ChevronUp size={22} />
+          <ChevronUp size={20} />
         </motion.button>
       )}
     </AnimatePresence>

@@ -1,9 +1,5 @@
-import { useState, useEffect } from 'react';
-import { AnimatePresence } from 'framer-motion';
-
-import Loader from './components/Loader';
+import { useEffect } from 'react';
 import Navbar from './components/Navbar';
-import WelcomeBoard from './components/WelcomeBoard';
 import Hero from './components/Hero';
 import About from './components/About';
 import Services from './components/Services';
@@ -16,54 +12,65 @@ import Testimonials from './components/Testimonials';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
+import ServiceCatalogPage from './components/ServiceCatalogPage';
+import ServiceDetailPage from './components/ServiceDetailPage';
+import services from './servicesData';
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
-  const [darkMode, setDarkMode] = useState(true);
+  const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+  const isContactPage = pathname === '/contact';
+  const isServicesPage = pathname === '/services';
+  const serviceSlug = pathname.startsWith('/services/')
+    ? pathname.slice('/services/'.length)
+    : '';
+  const selectedService = services.find((service) => service.slug === serviceSlug);
+  const isServicePage = isServicesPage || Boolean(selectedService);
+  const isDedicatedPage = isContactPage || isServicePage;
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 2200);
-    return () => clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-      document.documentElement.classList.remove('light');
-    } else {
-      document.documentElement.classList.remove('dark');
-      document.documentElement.classList.add('light');
+    if (selectedService) {
+      document.title = `${selectedService.full} | Micro Lence`;
+    } else if (isServicesPage) {
+      document.title = 'Services | Micro Lence';
+    } else if (isContactPage) {
+      document.title = 'Contact | Micro Lence';
     }
-  }, [darkMode]);
+  }, [selectedService, isServicesPage, isContactPage]);
 
-  const toggleDarkMode = () => setDarkMode((d) => !d);
+  useEffect(() => {
+    if (isDedicatedPage || !window.location.hash) return;
+
+    requestAnimationFrame(() => {
+      document.querySelector(window.location.hash)?.scrollIntoView();
+    });
+  }, [isDedicatedPage]);
 
   return (
-    <div className={darkMode ? 'dark' : 'light'}>
-      <AnimatePresence>
-        {loading && <Loader key="loader" />}
-      </AnimatePresence>
-
-      {!loading && (
-        <>
-          <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
-          <WelcomeBoard darkMode={darkMode} />
-          <main>
-            <Hero darkMode={darkMode} />
-            <About darkMode={darkMode} />
-            <Services darkMode={darkMode} />
-            <Products darkMode={darkMode} />
-            <Features darkMode={darkMode} />
-            <WhyUs darkMode={darkMode} />
-            <Technologies darkMode={darkMode} />
-            <Portfolio darkMode={darkMode} />
-            <Testimonials darkMode={darkMode} />
-            <Contact darkMode={darkMode} />
-          </main>
-          <Footer darkMode={darkMode} />
-          <ScrollToTop />
-        </>
-      )}
+    <div className="min-h-screen bg-white text-slate-900">
+      <Navbar />
+      <main className={isDedicatedPage ? 'pt-20' : ''}>
+        {isContactPage ? (
+          <Contact />
+        ) : isServicesPage ? (
+          <ServiceCatalogPage />
+        ) : selectedService ? (
+          <ServiceDetailPage service={selectedService} />
+        ) : (
+          <>
+            <Hero />
+            <About />
+            <Services />
+            <Products />
+            <Features />
+            <WhyUs />
+            <Technologies />
+            <Portfolio />
+            <Testimonials />
+          </>
+        )}
+      </main>
+      <Footer />
+      <ScrollToTop />
     </div>
   );
 }

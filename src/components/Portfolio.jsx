@@ -1,16 +1,25 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { ExternalLink, ArrowRight } from 'lucide-react';
+import {
+  ArrowRight,
+  Package,
+  Building2,
+  Dumbbell,
+  Truck,
+  Award,
+  Car,
+} from 'lucide-react';
+import { navigateToSection } from '../navigation';
 
 const projects = [
   {
     id: 1,
     title: 'FMCG Distribution System',
     category: 'FMCG',
-    desc: 'Complete end-to-end distribution platform for a leading FMCG company covering 500+ distributors across MP & CG.',
-    emoji: '📦',
-    gradient: 'from-purple-600 to-indigo-700',
+    desc: 'End-to-end distribution platform for a regional FMCG brand managing 500+ distributors across Madhya Pradesh & Chhattisgarh.',
+    icon: <Package size={28} />,
+    gradient: 'from-indigo-600 to-teal-700',
     tags: ['React', 'Node.js', 'MySQL'],
     stats: '500+ Distributors',
   },
@@ -18,9 +27,9 @@ const projects = [
     id: 2,
     title: 'Society Management Platform',
     category: 'Society',
-    desc: 'Smart digital society platform serving 3,000+ residents with maintenance billing, visitor management, and amenity booking.',
-    emoji: '🏢',
-    gradient: 'from-teal-500 to-emerald-600',
+    desc: 'Residential community platform serving 3,000+ flats with automated maintenance billing, gate security, and amenity booking.',
+    icon: <Building2 size={28} />,
+    gradient: 'from-teal-600 to-emerald-700',
     tags: ['React', 'Firebase', 'Node.js'],
     stats: '3,000+ Residents',
   },
@@ -28,87 +37,93 @@ const projects = [
     id: 3,
     title: 'Gym Management Application',
     category: 'Fitness',
-    desc: 'Full-featured gym ERP with biometric attendance, membership management, and automated payment reminders.',
-    emoji: '💪',
-    gradient: 'from-orange-500 to-red-600',
+    desc: 'Full-featured fitness center ERP with biometric attendance integration, membership renewals, and automated fee reminders.',
+    icon: <Dumbbell size={28} />,
+    gradient: 'from-slate-700 to-slate-900',
     tags: ['React', 'Python', 'MySQL'],
-    stats: '20+ Gyms Deployed',
+    stats: '20+ Gyms Live',
   },
   {
     id: 4,
     title: 'Retailer Delivery Application',
     category: 'FMCG',
-    desc: 'GPS-enabled mobile app for field agents to manage deliveries, collect payments, and sync with DMS in real time.',
-    emoji: '🚚',
-    gradient: 'from-blue-500 to-cyan-600',
+    desc: 'GPS-enabled Android app for field delivery agents to manage dispatches, capture digital POD, and sync with DMS in real time.',
+    icon: <Truck size={28} />,
+    gradient: 'from-sky-600 to-indigo-700',
     tags: ['React Native', 'Node.js', 'AWS'],
     stats: '2,000+ Deliveries/Day',
   },
   {
     id: 5,
-    title: 'Loyalty Management Software',
+    title: 'Automobile Loyalty Software',
     category: 'Automobile',
-    desc: 'Automobile dealer loyalty platform rewarding mechanics and dealers with points, gifts, and performance incentives.',
-    emoji: '🏆',
-    gradient: 'from-pink-500 to-rose-700',
+    desc: 'Automotive dealer and mechanic loyalty platform rewarding spare-part purchases with QR points, tiers, and instant payouts.',
+    icon: <Award size={28} />,
+    gradient: 'from-violet-600 to-indigo-700',
     tags: ['React', 'Node.js', 'MySQL'],
     stats: '200+ Dealers Enrolled',
+  },
+  {
+    id: 6,
+    title: 'Auto Spare Parts Ordering Portal',
+    category: 'Automobile',
+    desc: 'B2B spare-parts catalogue and dealer ordering portal with vehicle compatibility search, GST invoicing, and dispatch alerts.',
+    icon: <Car size={28} />,
+    gradient: 'from-blue-600 to-cyan-700',
+    tags: ['React', 'Node.js', 'AWS'],
+    stats: '15,000+ SKUs Managed',
   },
 ];
 
 const categories = ['All', 'FMCG', 'Automobile', 'Society', 'Fitness'];
 
-export default function Portfolio({ darkMode }) {
+export default function Portfolio() {
   const [activeCategory, setActiveCategory] = useState('All');
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
+  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.08 });
 
-  const filtered = activeCategory === 'All'
-    ? projects
-    : projects.filter(p => p.category === activeCategory);
+  const filtered =
+    activeCategory === 'All'
+      ? projects
+      : projects.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="portfolio" className={`section-padding ${darkMode ? 'section-dark' : 'bg-gray-50'}`}>
+    <section id="portfolio" className="section-padding bg-slate-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
           ref={ref}
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          className="text-center mb-12"
+          className="text-center max-w-2xl mx-auto mb-10"
         >
-          <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/30 rounded-full px-4 py-1.5 mb-6">
-            <span className="text-primary text-sm font-semibold">Our Work</span>
-          </div>
-          <h2 className={`text-4xl lg:text-5xl font-black font-heading mb-4 ${darkMode ? 'text-white' : 'text-gray-900'}`}>
-            Portfolio & <span className="gradient-text">Projects</span>
+          <span className="inline-block text-xs font-semibold uppercase tracking-wider text-primary bg-indigo-50 border border-indigo-100 rounded-full px-3.5 py-1 mb-4">
+            Selected Work
+          </span>
+          <h2 className="text-3xl lg:text-4xl font-extrabold font-heading text-slate-900 mb-4">
+            Portfolio &amp; <span className="gradient-text">Deployments</span>
           </h2>
-          <p className={`text-lg max-w-2xl mx-auto ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
-            Real solutions delivering real results. Explore our track record of successful digital transformations.
+          <p className="text-base sm:text-lg text-slate-500">
+            Production platforms deployed for distributors, dealerships, residential communities, and fitness businesses.
           </p>
         </motion.div>
 
         {/* Filter Pills */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          className="flex flex-wrap justify-center gap-3 mb-12"
-        >
+        <div className="flex flex-wrap justify-center gap-2.5 mb-12">
           {categories.map((cat) => (
             <button
               key={cat}
+              type="button"
               onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${
+              className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 ${
                 activeCategory === cat
-                  ? 'bg-primary text-white shadow-glow-purple'
-                  : darkMode
-                  ? 'bg-white/10 text-gray-300 hover:bg-primary/20 hover:text-white'
-                  : 'bg-white text-gray-600 border border-gray-200 hover:border-primary hover:text-primary shadow-sm'
+                  ? 'bg-primary text-white shadow-cta'
+                  : 'bg-white text-slate-600 border border-slate-200 hover:border-primary/40 hover:text-slate-900'
               }`}
             >
               {cat}
             </button>
           ))}
-        </motion.div>
+        </div>
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -117,70 +132,55 @@ export default function Portfolio({ darkMode }) {
               <motion.div
                 key={project.id}
                 layout
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ delay: i * 0.08 }}
-                className="portfolio-card group cursor-pointer"
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ delay: i * 0.05 }}
+                className="enterprise-card overflow-hidden flex flex-col"
               >
-                {/* Card Body */}
-                <div className={`h-full rounded-2xl overflow-hidden border transition-all duration-300 ${
-                  darkMode
-                    ? 'bg-white/5 border-white/10 hover:border-primary/50'
-                    : 'bg-white border-gray-100 shadow-md hover:shadow-xl hover:border-purple-200'
-                }`}>
-                  {/* Top Gradient Banner */}
-                  <div className={`relative h-48 bg-gradient-to-br ${project.gradient} flex items-center justify-center overflow-hidden`}>
-                    <div className="absolute inset-0 opacity-20">
-                      <div className="absolute top-4 right-4 w-24 h-24 bg-white/30 rounded-full blur-2xl" />
-                      <div className="absolute bottom-4 left-4 w-16 h-16 bg-white/20 rounded-full blur-xl" />
-                    </div>
-                    <span className="text-7xl relative z-10 group-hover:scale-110 transition-transform duration-300">
-                      {project.emoji}
+                {/* Top Banner */}
+                <div className={`h-36 bg-gradient-to-br ${project.gradient} p-6 flex items-center justify-between text-white`}>
+                  <div className="w-12 h-12 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center">
+                    {project.icon}
+                  </div>
+                  <span className="text-xs font-semibold bg-white/15 border border-white/20 px-3 py-1 rounded-full">
+                    {project.stats}
+                  </span>
+                </div>
+
+                {/* Body */}
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <span className="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-indigo-50 text-primary mb-3">
+                      {project.category}
                     </span>
 
-                    {/* Hover Overlay */}
-                    <div className="overlay rounded-t-none">
-                      <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
-                        <ExternalLink size={22} className="text-white" />
-                      </div>
-                      <span className="text-white font-semibold text-sm">View Project</span>
-                    </div>
-                  </div>
-
-                  {/* Content */}
-                  <div className="p-6">
-                    <div className="flex items-center justify-between mb-3">
-                      <span className={`text-xs font-semibold px-3 py-1 rounded-full ${
-                        darkMode ? 'bg-primary/20 text-primary' : 'bg-purple-50 text-primary'
-                      }`}>
-                        {project.category}
-                      </span>
-                      <span className={`text-xs font-medium ${darkMode ? 'text-accent' : 'text-primary'}`}>
-                        {project.stats}
-                      </span>
-                    </div>
-
-                    <h3 className={`text-lg font-bold font-heading mb-2 ${darkMode ? 'text-white' : 'text-gray-900'}`}>
+                    <h3 className="text-lg font-bold font-heading text-slate-900 mb-2">
                       {project.title}
                     </h3>
-                    <p className={`text-sm leading-relaxed mb-4 ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+                    <p className="text-sm text-slate-600 leading-relaxed mb-5">
                       {project.desc}
                     </p>
+                  </div>
 
-                    {/* Tags */}
-                    <div className="flex flex-wrap gap-2">
+                  <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                    <div className="flex flex-wrap gap-1.5">
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className={`text-xs px-2.5 py-1 rounded-lg font-medium ${
-                            darkMode ? 'bg-white/10 text-gray-300' : 'bg-gray-100 text-gray-600'
-                          }`}
+                          className="text-[11px] px-2.5 py-1 rounded-md font-medium bg-slate-100 text-slate-600"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
+                    <button
+                      type="button"
+                      onClick={() => navigateToSection('#contact')}
+                      className="text-xs font-semibold text-primary hover:text-primary-dark inline-flex items-center gap-1 flex-shrink-0"
+                    >
+                      Inquire <ArrowRight size={13} />
+                    </button>
                   </div>
                 </div>
               </motion.div>
@@ -189,22 +189,18 @@ export default function Portfolio({ darkMode }) {
         </div>
 
         {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ delay: 0.6 }}
-          className="text-center mt-14"
-        >
-          <p className={`text-base mb-5 ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
-            Want to see your project here? Let's build something amazing together.
+        <div className="text-center mt-14">
+          <p className="text-sm sm:text-base text-slate-600 mb-4">
+            Planning a similar deployment for your organization?
           </p>
           <button
-            onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
-            className="btn-primary"
+            type="button"
+            onClick={() => navigateToSection('#contact')}
+            className="btn-primary text-sm"
           >
-            Start a Project <ArrowRight size={18} />
+            Start a Project <ArrowRight size={16} />
           </button>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

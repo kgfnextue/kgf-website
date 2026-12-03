@@ -1,107 +1,111 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { ArrowRight, Briefcase, Palette, Server, HeadphonesIcon, Lock, Code2, DollarSign, Users } from 'lucide-react';
+import {
+  ArrowRight,
+  Briefcase,
+  Palette,
+  Server,
+  Headphones,
+  Lock,
+  Code2,
+  BadgeIndianRupee,
+  Users,
+} from 'lucide-react';
+import { navigateToSection } from '../navigation';
 
 const reasons = [
   {
-    icon: <Briefcase size={24} />,
-    title: 'Industry Experience',
-    desc: 'Deep domain expertise in FMCG and Automobile industries with 5+ years of building specialized SaaS platforms.',
-    color: 'text-purple-400',
-    bg: 'bg-purple-500/10',
+    icon: <Briefcase size={22} />,
+    title: 'Domain Expertise',
+    desc: 'Over 5 years of specialized experience building software for FMCG distribution networks and automotive dealerships.',
+    color: 'text-indigo-600 bg-indigo-50',
   },
   {
-    icon: <Palette size={24} />,
-    title: 'Modern UI/UX',
-    desc: 'Pixel-perfect, intuitive interfaces designed for real users — not just engineers. Beautiful and functional.',
-    color: 'text-cyan-400',
-    bg: 'bg-cyan-500/10',
+    icon: <Palette size={22} />,
+    title: 'Intuitive User Experience',
+    desc: 'Clean, practical interfaces designed for field sales reps, warehouse staff, and business owners alike.',
+    color: 'text-sky-600 bg-sky-50',
   },
   {
-    icon: <Server size={24} />,
+    icon: <Server size={22} />,
     title: 'Scalable Architecture',
-    desc: 'Cloud-native, microservices-ready architecture that grows seamlessly from 10 to 10,000+ users.',
-    color: 'text-green-400',
-    bg: 'bg-green-500/10',
+    desc: 'Cloud-native backend engineered to grow smoothly from a single distributor to thousands of active outlets.',
+    color: 'text-emerald-600 bg-emerald-50',
   },
   {
-    icon: <HeadphonesIcon size={24} />,
-    title: 'Fast Support',
-    desc: 'Dedicated support team with rapid response times. We\'re with you 24/7 to ensure your operations run smoothly.',
-    color: 'text-yellow-400',
-    bg: 'bg-yellow-500/10',
+    icon: <Headphones size={22} />,
+    title: 'Responsive Support',
+    desc: 'Dedicated onboarding, training, and rapid technical support to keep your daily operations uninterrupted.',
+    color: 'text-amber-600 bg-amber-50',
   },
   {
-    icon: <Lock size={24} />,
-    title: 'Secure Systems',
-    desc: 'Enterprise-grade security with data encryption, SSL, role-based access, and regular security audits.',
-    color: 'text-red-400',
-    bg: 'bg-red-500/10',
+    icon: <Lock size={22} />,
+    title: 'Data Security',
+    desc: 'HTTPS encryption, role-based access control, and automated backups to safeguard your business data.',
+    color: 'text-rose-600 bg-rose-50',
   },
   {
-    icon: <Code2 size={24} />,
-    title: 'Custom Development',
-    desc: 'Fully bespoke solutions tailored to your exact business workflow, not generic off-the-shelf software.',
-    color: 'text-indigo-400',
-    bg: 'bg-indigo-500/10',
+    icon: <Code2 size={22} />,
+    title: 'Tailored Customization',
+    desc: 'Flexible workflows adapted to your pricing schemes, GST rules, and regional distribution hierarchy.',
+    color: 'text-violet-600 bg-violet-50',
   },
   {
-    icon: <DollarSign size={24} />,
-    title: 'Affordable Pricing',
-    desc: 'Enterprise-quality software at startup-friendly pricing. Transparent, flexible plans with no hidden costs.',
-    color: 'text-emerald-400',
-    bg: 'bg-emerald-500/10',
+    icon: <BadgeIndianRupee size={22} />,
+    title: 'Transparent Pricing',
+    desc: 'Enterprise capabilities at clear, predictable pricing plans designed for growing Indian enterprises.',
+    color: 'text-teal-600 bg-teal-50',
   },
   {
-    icon: <Users size={24} />,
-    title: 'Dedicated Team',
-    desc: 'A passionate team of developers and domain experts fully committed to your product\'s success and growth.',
-    color: 'text-pink-400',
-    bg: 'bg-pink-500/10',
+    icon: <Users size={22} />,
+    title: 'Dedicated Delivery Team',
+    desc: 'Work directly with experienced engineers and project managers invested in your long-term growth.',
+    color: 'text-slate-700 bg-slate-100',
   },
 ];
 
-export default function WhyUs({ darkMode }) {
-  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
+export default function WhyUs() {
+  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.08 });
 
   return (
-    <section className={`section-padding ${darkMode ? 'section-dark' : 'bg-gray-50'}`}>
+    <section className="section-padding bg-slate-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
           ref={ref}
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          className="text-center mb-16"
+          className="text-center max-w-2xl mx-auto mb-14"
         >
-          <div className="inline-flex items-center gap-2 bg-accent/10 border border-accent/30 rounded-full px-4 py-1.5 mb-6">
-            <span className="text-accent text-sm font-semibold">Why KGFNextue?</span>
-          </div>
-          <h2 className={`text-4xl lg:text-5xl font-black font-heading mb-4 ${darkMode ? 'text-white' : 'text-gray-900'}`}>
-            Why <span className="gradient-text">Choose Us?</span>
+          <span className="inline-block text-xs font-semibold uppercase tracking-wider text-primary bg-indigo-50 border border-indigo-100 rounded-full px-3.5 py-1 mb-4">
+            Why Microlence
+          </span>
+          <h2 className="text-3xl lg:text-4xl font-extrabold font-heading text-slate-900 mb-4">
+            Why Businesses <span className="gradient-text">Choose Us</span>
           </h2>
-          <p className={`text-lg max-w-2xl mx-auto ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
-            We don't just build software — we build long-term digital partnerships that drive measurable business growth.
+          <p className="text-base sm:text-lg text-slate-500">
+            We build dependable technology partnerships focused on measurable operational efficiency.
           </p>
         </motion.div>
 
+        {/* Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {reasons.map((reason, i) => (
             <motion.div
               key={reason.title}
-              initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ delay: i * 0.1 }}
-              className="why-card group"
+              initial={{ opacity: 0, y: 16 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: i * 0.05 }}
+              className="enterprise-card p-6 flex items-start gap-4"
             >
-              <div className={`flex-shrink-0 w-12 h-12 rounded-xl ${reason.bg} flex items-center justify-center ${reason.color} group-hover:scale-110 transition-transform`}>
+              <div className={`flex-shrink-0 w-11 h-11 rounded-xl ${reason.color} flex items-center justify-center`}>
                 {reason.icon}
               </div>
               <div>
-                <h3 className={`text-lg font-bold font-heading mb-2 ${darkMode ? 'text-white' : 'text-gray-900'}`}>
+                <h3 className="text-base font-bold font-heading text-slate-900 mb-1.5">
                   {reason.title}
                 </h3>
-                <p className={`text-sm leading-relaxed ${darkMode ? 'text-gray-400' : 'text-gray-600'}`}>
+                <p className="text-sm text-slate-600 leading-relaxed">
                   {reason.desc}
                 </p>
               </div>
@@ -109,34 +113,34 @@ export default function WhyUs({ darkMode }) {
           ))}
         </div>
 
-        {/* CTA Banner */}
+        {/* Executive CTA Banner */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.9 }}
-          className="mt-16 cta-section rounded-3xl p-10 text-center overflow-hidden"
+          transition={{ delay: 0.35 }}
+          className="mt-14 rounded-2xl bg-gradient-to-r from-indigo-600 to-teal-700 p-8 sm:p-12 text-center text-white shadow-card"
         >
-          <div className="relative z-10">
-            <h3 className="text-3xl font-black font-heading text-white mb-4">
-              Ready to Transform Your Business?
-            </h3>
-            <p className="text-blue-100 text-lg mb-8 max-w-xl mx-auto">
-              Join 50+ businesses already using KGFNextue Software platforms to grow faster and operate smarter.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <button
-                onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
-                className="bg-white text-primary font-bold px-8 py-4 rounded-full hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex items-center gap-2 font-heading"
-              >
-                Request a Free Demo <ArrowRight size={18} />
-              </button>
-              <button
-                onClick={() => document.querySelector('#portfolio')?.scrollIntoView({ behavior: 'smooth' })}
-                className="btn-outline border-white text-white hover:bg-white hover:text-primary"
-              >
-                View Portfolio
-              </button>
-            </div>
+          <h3 className="text-2xl sm:text-3xl font-extrabold font-heading mb-3">
+            Ready to Modernize Your Operations?
+          </h3>
+          <p className="text-indigo-100 text-base sm:text-lg mb-8 max-w-xl mx-auto">
+            Join 50+ businesses using Microlence platforms to streamline sales, billing, and distribution.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => navigateToSection('#contact')}
+              className="bg-white text-primary font-bold px-7 py-3.5 rounded-xl hover:bg-slate-50 shadow-md transition-all inline-flex items-center gap-2 font-heading text-sm"
+            >
+              Request a Free Demo <ArrowRight size={17} />
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateToSection('#portfolio')}
+              className="btn-outline-light text-sm"
+            >
+              View Case Studies
+            </button>
           </div>
         </motion.div>
       </div>

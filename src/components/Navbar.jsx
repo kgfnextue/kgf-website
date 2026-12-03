@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Moon, Sun, ChevronDown } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
+import { navigateToSection } from '../navigation';
 
 const navLinks = [
   { href: '#home', label: 'Home' },
@@ -12,144 +13,158 @@ const navLinks = [
   { href: '#contact', label: 'Contact' },
 ];
 
-export default function Navbar({ darkMode, toggleDarkMode }) {
+export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState(
+    window.location.pathname.replace(/\/+$/, '') === '/contact'
+      ? 'contact'
+      : window.location.pathname.startsWith('/services')
+        ? 'services'
+        : 'home',
+  );
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 40);
+
+      const scrollPos = window.scrollY + 140;
+      for (let i = navLinks.length - 1; i >= 0; i--) {
+        const id = navLinks[i].href.slice(1);
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPos) {
+          setActiveSection(id);
+          break;
+        }
+      }
     };
-    window.addEventListener('scroll', handleScroll);
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const scrollTo = (href) => {
     setIsOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    navigateToSection(href);
   };
 
   return (
     <>
-      <motion.nav
-        initial={{ y: -80 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.6 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? darkMode
-              ? 'bg-gray-900/95 backdrop-blur-xl shadow-2xl border-b border-purple-900/30'
-              : 'bg-white/95 backdrop-blur-xl shadow-xl border-b border-purple-100'
-            : 'bg-transparent'
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md transition-all duration-300 ${
+          scrolled ? 'shadow-soft' : ''
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
-            {/* Logo */}
-            <motion.div
-              className="flex items-center gap-3 cursor-pointer"
+            {/* Brand Logo */}
+            <button
+              type="button"
               onClick={() => scrollTo('#home')}
-              whileHover={{ scale: 1.02 }}
+              className="flex items-center gap-3 text-left group"
             >
-              <div className="relative w-10 h-10">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary to-accent rounded-xl rotate-45 opacity-80" />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-white font-black text-lg font-heading z-10">K</span>
-                </div>
+              <div className="w-10 h-10 rounded-xl bg-accent flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                <span className="text-secondary font-black text-lg font-heading">M</span>
               </div>
               <div>
-                <div className="font-black text-lg font-heading gradient-text leading-none">KGFNextue Software</div>
-                <div className={`text-xs font-medium ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>Solution</div>
-              </div>
-            </motion.div>
-
-            {/* Desktop Nav */}
-            <div className="hidden lg:flex items-center gap-8">
-              {navLinks.map((link) => (
-                <button
-                  key={link.href}
-                  onClick={() => scrollTo(link.href)}
-                  className={`nav-link text-sm font-medium transition-colors duration-300 ${
-                    darkMode ? 'text-gray-300 hover:text-white' : 'text-gray-600 hover:text-primary'
-                  }`}
+                <div
+                  className="font-bold text-base sm:text-lg font-heading tracking-tight leading-none text-slate-900"
                 >
-                  {link.label}
-                </button>
-              ))}
+                  micro<span className="text-primary">lence</span>
+                </div>
+                <div
+                  className="text-[11px] font-medium tracking-wide uppercase mt-0.5 text-slate-500"
+                >
+                  Digital Technologies
+                </div>
+              </div>
+            </button>
+
+            {/* Desktop Navigation */}
+            <div className="hidden lg:flex items-center gap-1">
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.href.slice(1);
+                return (
+                  <button
+                    key={link.href}
+                    type="button"
+                    onClick={() => scrollTo(link.href)}
+                    className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                      isActive
+                        ? 'text-primary bg-indigo-50 font-semibold'
+                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                    }`}
+                  >
+                    {link.label}
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Right Actions */}
-            <div className="hidden lg:flex items-center gap-4">
+            {/* Desktop CTA */}
+            <div className="hidden lg:flex items-center">
               <button
-                onClick={toggleDarkMode}
-                className={`p-2 rounded-xl transition-all duration-300 ${
-                  darkMode ? 'bg-gray-800 text-yellow-400 hover:bg-gray-700' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                }`}
-              >
-                {darkMode ? <Sun size={18} /> : <Moon size={18} />}
-              </button>
-              <button
+                type="button"
                 onClick={() => scrollTo('#contact')}
-                className="btn-primary text-sm"
+                className="btn-primary text-sm py-2.5 px-5"
               >
-                Request Demo
+                Request Demo <ArrowRight size={16} />
               </button>
             </div>
 
             {/* Mobile Menu Button */}
-            <div className="lg:hidden flex items-center gap-3">
+            <div className="lg:hidden">
               <button
-                onClick={toggleDarkMode}
-                className={`p-2 rounded-xl ${darkMode ? 'bg-gray-800 text-yellow-400' : 'bg-gray-100 text-gray-600'}`}
-              >
-                {darkMode ? <Sun size={16} /> : <Moon size={16} />}
-              </button>
-              <button
-                onClick={() => setIsOpen(!isOpen)}
-                className={`p-2 rounded-xl ${darkMode ? 'bg-gray-800 text-white' : 'bg-gray-100 text-gray-800'}`}
+                type="button"
+                onClick={() => setIsOpen((prev) => !prev)}
+                aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                className="p-2.5 rounded-lg bg-slate-100 text-slate-800 transition-colors hover:bg-slate-200"
               >
                 {isOpen ? <X size={22} /> : <Menu size={22} />}
               </button>
             </div>
           </div>
         </div>
-      </motion.nav>
+      </nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ x: '-100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '-100%' }}
-            transition={{ type: 'tween', duration: 0.35 }}
-            className={`fixed inset-0 z-40 lg:hidden ${darkMode ? 'bg-gray-950' : 'bg-white'}`}
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-x-0 top-20 bottom-0 z-40 overflow-y-auto border-t border-slate-200 bg-white lg:hidden"
           >
-            <div className="flex flex-col h-full pt-24 px-8">
-              <div className="flex flex-col gap-6">
-                {navLinks.map((link, i) => (
-                  <motion.button
-                    key={link.href}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.07 }}
-                    onClick={() => scrollTo(link.href)}
-                    className={`text-2xl font-semibold font-heading text-left ${
-                      darkMode ? 'text-white' : 'text-gray-800'
-                    } hover:text-primary transition-colors`}
-                  >
-                    {link.label}
-                  </motion.button>
-                ))}
+            <div className="flex min-h-full flex-col p-5 sm:p-6">
+              <div className="flex flex-col gap-2">
+                {navLinks.map((link) => {
+                  const isActive = activeSection === link.href.slice(1);
+                  return (
+                    <button
+                      key={link.href}
+                      type="button"
+                      onClick={() => scrollTo(link.href)}
+                      className={`px-4 py-3.5 rounded-xl text-base font-semibold font-heading text-left transition-colors ${
+                        isActive
+                          ? 'bg-indigo-50 text-primary'
+                          : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
+                      }`}
+                    >
+                      {link.label}
+                    </button>
+                  );
+                })}
               </div>
-              <div className="mt-auto mb-12">
+              <div className="mt-auto pt-6 border-t border-slate-200">
                 <button
+                  type="button"
                   onClick={() => scrollTo('#contact')}
                   className="btn-primary w-full justify-center text-base"
                 >
-                  Request Demo
+                  Request Demo <ArrowRight size={18} />
                 </button>
               </div>
             </div>
