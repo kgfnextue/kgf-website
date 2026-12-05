@@ -69,7 +69,7 @@ export default function Footer() {
               </a>
               <div className="flex items-center gap-2.5">
                 <MapPin size={15} className="text-indigo-400 flex-shrink-0" />
-                <span>Flat No. 102, Ananda Bhavana Apartment, Ananda Premium Bungalow, Near Treasure Township, Bijalpur, Indore, Madhya Pradesh – 452012, India</span>
+                <span>102, Ananda Bhavana Apartment, Ananda Premium Bungalow, Near Treasure Township, Bijalpur, Indore, Madhya Pradesh – 452012, India</span>
               </div>
             </div>
           </div>
@@ -146,7 +146,7 @@ export default function Footer() {
       <div className="border-t border-slate-800 py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} Microlence Digital Technologies. All Rights Reserved.</p>
-          <p>Flat No. 102, Ananda Bhavana Apartment, Ananda Premium Bungalow, Near Treasure Township, Bijalpur, Indore, Madhya Pradesh – 452012, India</p>
+          <p>102, Ananda Bhavana Apartment, Ananda Premium Bungalow, Near Treasure Township, Bijalpur, Indore, Madhya Pradesh – 452012, India</p>
         </div>
       </div>
     </footer>

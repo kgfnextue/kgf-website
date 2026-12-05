@@ -141,7 +141,7 @@ export default function Hero() {
                   <span className="w-2.5 h-2.5 rounded-full bg-slate-600" />
                   <span className="w-2.5 h-2.5 rounded-full bg-slate-600" />
                   <span className="ml-2 sm:ml-3 text-[9px] sm:text-xs text-slate-400 font-mono bg-white/5 px-2 sm:px-3 py-1 rounded-md border border-white/10 truncate">
-                    portal.microlence.in
+                    portal.microlence.com
                   </span>
                 </div>
                 <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full">
